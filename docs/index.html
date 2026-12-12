@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinanceTracker — Masaüstünüzde Sade, Canlı Finans Takibi</title>
+  <meta name="description" content="FinanceTracker, Windows 10 ve 11 masaüstünüz için düşük kaynak tüketimli, sade, özelleştirilebilir canlı döviz, altın ve gümüş takip aracıdır." />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="FinanceTracker Logo" />
+        <span>FinanceTracker</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#piyasalar">Canlı Kurlar</a>
+        <a href="#tasarim">Tema &amp; Tasarım</a>
+        <a href="#masaüstü">Masaüstü Deneyimi</a>
+        <a href="#guncelleme">Güvenlik &amp; Güncelleme</a>
+        <a href="#kurulum">Nasıl Kullanılır?</a>
+      </nav>
+      <a href="#indir" class="btn btn-primary btn-sm">Ücretsiz İndir</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Windows 10 &amp; 11 · Ücretsiz ve Açık Kaynak
+          </div>
+          <h1>Piyasayı masaüstünde, <span class="gold-text">gözünü yormadan</span> takip et.</h1>
+          <p class="hero-desc">
+            Tarayıcı sekmelerinde kaybolmadan Dolar, Euro, Gram Altın, Çeyrek Altın ve Gümüş alış-satış
+            fiyatlarını tek bakışta görün. Masaüstünüze zahmetsizce uyum sağlayan, sessiz, hafif ve
+            tamamen size göre özelleştirilebilir finans aracı.
+          </p>
+          <div class="hero-actions">
+            <a href="#indir" class="btn btn-primary">Windows İçin İndir (v1.0.1)</a>
+            <a href="#piyasalar" class="btn btn-secondary">Özellikleri Keşfet</a>
+          </div>
+          <div class="hero-meta">
+            <span>• ~17 MB Bellek Kullanımı</span>
+            <span>• Sıfır Reklam &amp; Sıfır Takip</span>
+            <span>• Çoklu Ekran Desteği</span>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Visual -->
+        <div class="desktop-stage">
+          <div class="stage-toolbar">
+            <span>Canlı Önizleme · Üstteki butonları deneyin</span>
+            <span class="stage-hint" id="heroStatusHint">Saf Obsidyen tema aktif</span>
+          </div>
+
+          <div class="ft-widget" id="heroWidget">
+            <div class="ft-header">
+              <div class="ft-brand">
+                <img src="assets/logo.png" alt="FinanceTracker" />
+                <span class="ft-brand-title">FinanceTracker</span>
+                <span class="ft-live-dot" title="Piyasa bağlantısı aktif"></span>
+              </div>
+              <div class="ft-actions">
+                <button class="ft-icon-btn" id="heroThemeBtn" title="Açık / Koyu Tema Değiştir" aria-label="Tema Değiştir">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+                <button class="ft-icon-btn" title="Şimdi Yenile" aria-label="Yenile">
+                  <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                </button>
+                <button class="ft-icon-btn active" id="heroPinBtn" title="Masaüstüne Sabitle (En Altta Tut ve Kilitle)" aria-label="Masaüstüne Sabitle">
+                  <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                </button>
+                <button class="ft-icon-btn" title="Ayarlar" aria-label="Ayarlar">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+                </button>
+                <button class="ft-icon-btn" title="Sistem Tepsisine Gizle" aria-label="Gizle">
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="ft-table-head">
+              <span>VARLIK</span>
+              <span>ALIŞ</span>
+              <span>SATIŞ</span>
+              <span>DEĞİŞİM</span>
+            </div>
+
+            <div class="ft-rows">
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag">USD</span><span class="ft-name">ABD Doları</span></div>
+                <span class="ft-buy">51,1200</span>
+                <span class="ft-sell">51,2800</span>
+                <div class="ft-chg-wrap"><span class="ft-pill up">▲ +0,29%</span></div>
+              </div>
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag">EUR</span><span class="ft-name">Euro</span></div>
+                <span class="ft-buy">55,0200</span>
+                <span class="ft-sell">55,2910</span>
+                <div class="ft-chg-wrap"><span class="ft-pill down">▼ -0,95%</span></div>
+              </div>
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag gold">GA</span><span class="ft-name">Gram Altın</span></div>
+                <span class="ft-buy">6.150,00</span>
+                <span class="ft-sell">6.243,00</span>
+                <div class="ft-chg-wrap"><span class="ft-pill up">▲ +0,97%</span></div>
+              </div>
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag gold">ÇA</span><span class="ft-name">Çeyrek Altın</span></div>
+                <span class="ft-buy">10.035</span>
+                <span class="ft-sell">10.335</span>
+                <div class="ft-chg-wrap"><span class="ft-pill up">▲ +0,97%</span></div>
+              </div>
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag">XAG</span><span class="ft-name">Gram Gümüş</span></div>
+                <span class="ft-buy">67,51</span>
+                <span class="ft-sell">79,44</span>
+                <div class="ft-chg-wrap"><span class="ft-pill down">▼ -0,21%</span></div>
+              </div>
+            </div>
+
+            <div class="ft-footer">
+              <span>Son güncelleme 12:05</span>
+              <span>Oto · 30 sn</span>
+            </div>
+          </div>
+
+          <div class="win-taskbar" aria-hidden="true">
+            <span>Windows 11 Masaüstü · Görev çubuğunda yer kaplamaz</span>
+            <span class="tray-pill">
+              <img src="assets/logo.png" alt="" />
+              <span>Sistem Tepsisi · 12:05</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">~17 MB</div>
+          <div class="stat-label">Arka planda günlerce açık kalsa da şişmeyen ultra hafif bellek tüketimi.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">24+ Varlık</div>
+          <div class="stat-label">Döviz, fiziki altın türleri, ons altın, gümüş, platin ve paladyum desteği.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8 Hazır Palet</div>
+          <div class="stat-label">Saf Obsidyen'den Minimal Açık'a hazır temalar + sınırsız özel renk seçici.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Tek Kısayol</div>
+          <div class="stat-label">Ctrl+Alt+K veya sistem tepsisi tıkıyla anında gizleyin ya da geri çağırın.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Live Turkish Markets -->
+    <section class="section" id="piyasalar">
+      <div class="container featurette">
+        <div>
+          <span class="section-tag">Gerçek Türkiye Piyasası</span>
+          <h2>Alış, Satış ve Günlük Değişim her an elinizin altında.</h2>
+          <p style="color: var(--text-secondary); margin-top: 10px;">
+            FinanceTracker, Türkiye'deki güncel piyasa kurlarını net, hizalı ve kolay taranabilir bir
+            tabloda sunar. İster Kapalıçarşı fiziki altın-döviz piyasasını, ister banka/serbest piyasa
+            kurlarını tek tıkla seçebilirsiniz.
+          </p>
+          <ul class="feature-list">
+            <li><span class="check-dot">✓</span><span><strong>Alış &amp; Satış Netliği:</strong> Eş aralıklı rakam hizalaması sayesinde fiyatlar güncellenirken sayılar titremez, alış ve satış ton farkıyla anında ayırt edilir.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Kendi Listenizi Oluşturun:</strong> Sadece ilgilendiğiniz kurları seçin ve dilediğiniz sıraya dizin.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Esnek Yenileme Aralığı:</strong> 15 saniyeden 5 dakikaya kadar otomatik güncelleme sıklığı belirleyin veya tek tıkla anlık yenileyin.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Zarif Yükseliş / Düşüş Rozetleri:</strong> Pozitif ve negatif günlük değişimler okunaklı yeşil/kırmızı oklarla vurgulanır.</span></li>
+          </ul>
+        </div>
+
+        <div class="featurette-visual visual-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <strong style="font-size:0.95rem;">Takip Edilebilen Varlıklar</strong>
+            <span style="font-size:0.78rem; color:var(--muted);">Sıralanabilir &amp; Filtrelenebilir</span>
+          </div>
+          <div class="asset-tabs" role="tablist">
+            <button class="asset-tab active" data-cat="altin" type="button">Altın</button>
+            <button class="asset-tab" data-cat="doviz" type="button">Döviz</button>
+            <button class="asset-tab" data-cat="maden" type="button">Gümüş &amp; Madenler</button>
+          </div>
+          <div class="asset-chip-grid" id="assetChipGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Design & Color Palettes -->
+    <section class="section" id="tasarim">
+      <div class="container featurette reverse">
+        <div>
+          <span class="section-tag">Minimal Tasarım &amp; Kişiselleştirme</span>
+          <h2>Masaüstünüzün tarzına birebir uyum sağlayan renkler.</h2>
+          <p style="color: var(--text-secondary); margin-top: 10px;">
+            Göz yoran karmaşık grafikler ve parlak renk geçişleri yok. Varsayılan olarak <strong>Saf Obsidyen</strong>
+            ve altın vurguyla açılan FinanceTracker, açık ve koyu modlar arasında tek tıkla geçiş yapar.
+          </p>
+          <ul class="feature-list">
+            <li><span class="check-dot">✓</span><span><strong>8 Özenli Hazır Palet:</strong> Saf Obsidyen, Antrasit Siyah, Koyu Gri, Arduvaz, Minimal Açık, Sisli Gri, Sıcak Kâğıt ve Taş Grisi.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Tam Özel Renk Paleti:</strong> Arka plan, yüzey, kenarlık, ana metin, vurgu, yükseliş ve düşüş renklerinin her birini renk seçici ile dilediğiniz gibi ayarlayın.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Saydamlık ve Bulanık Cam:</strong> Duvar kâğıdınıza uyum sağlaması için saydamlık seviyesini ayarlayın veya Windows bulanık cam (Acrylic Blur) efektini açın.</span></li>
+          </ul>
+        </div>
+
+        <div class="featurette-visual visual-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:0.92rem;">Palet Önizleme Stüdyosu</strong>
+            <span style="font-size:0.76rem; color:var(--gold);">Bir palete tıklayın</span>
+          </div>
+          <div class="palette-grid">
+            <button class="palette-btn active" data-palette="saf_obsidyen" type="button"><span class="palette-dot" style="background:#0B0C0E"></span>Obsidyen</button>
+            <button class="palette-btn" data-palette="antrasit" type="button"><span class="palette-dot" style="background:#111215"></span>Antrasit</button>
+            <button class="palette-btn" data-palette="koyu_gri" type="button"><span class="palette-dot" style="background:#1C1E24"></span>Koyu Gri</button>
+            <button class="palette-btn" data-palette="arduvaz" type="button"><span class="palette-dot" style="background:#161B22"></span>Arduvaz</button>
+            <button class="palette-btn" data-palette="minimal_acik" type="button"><span class="palette-dot" style="background:#F8F9FA"></span>Açık</button>
+            <button class="palette-btn" data-palette="sisli_gri" type="button"><span class="palette-dot" style="background:#ECEFF3"></span>Sisli Gri</button>
+            <button class="palette-btn" data-palette="sicak_kagit" type="button"><span class="palette-dot" style="background:#F6F4EF"></span>Kâğıt</button>
+            <button class="palette-btn" data-palette="tas_grisi" type="button"><span class="palette-dot" style="background:#F1F2F4"></span>Taş Grisi</button>
+          </div>
+
+          <div class="ft-widget" id="themePreviewWidget">
+            <div class="ft-header">
+              <div class="ft-brand">
+                <img src="assets/logo.png" alt="FinanceTracker" />
+                <span class="ft-brand-title">FinanceTracker</span>
+                <span class="ft-live-dot"></span>
+              </div>
+              <span style="font-size:0.72rem; color:var(--w-muted);">Canlı Önizleme</span>
+            </div>
+            <div class="ft-rows">
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag gold">GA</span><span class="ft-name">Gram Altın</span></div>
+                <span class="ft-buy">6.150,00</span>
+                <span class="ft-sell">6.243,00</span>
+                <div class="ft-chg-wrap"><span class="ft-pill up">▲ +0,97%</span></div>
+              </div>
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag">USD</span><span class="ft-name">ABD Doları</span></div>
+                <span class="ft-buy">51,1200</span>
+                <span class="ft-sell">51,2800</span>
+                <div class="ft-chg-wrap"><span class="ft-pill up">▲ +0,29%</span></div>
+              </div>
+              <div class="ft-row">
+                <div class="ft-asset"><span class="ft-tag">EUR</span><span class="ft-name">Euro</span></div>
+                <span class="ft-buy">55,0200</span>
+                <span class="ft-sell">55,2910</span>
+                <div class="ft-chg-wrap"><span class="ft-pill down">▼ -0,95%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Multi-Monitor, Resizing, Pin & Win+D -->
+    <section class="section" id="masaüstü">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Akıllı Masaüstü Deneyimi</span>
+          <h2>İstediğiniz ekranda, istediğiniz boyutta, tam kontrol.</h2>
+          <p>
+            Çift monitörlü bir çalışma masasında da tek bir dizüstü ekranda da FinanceTracker çalışma
+            akışınıza saygı gösterir; ayağınıza dolaşmaz.
+          </p>
+        </div>
+
+        <div class="featurette" style="margin-bottom: 36px;">
+          <div class="visual-card">
+            <div class="monitor-pair">
+              <div class="monitor-screen">
+                <span class="monitor-label">Ekran 1 (Ana Monitör)</span>
+              </div>
+              <div class="monitor-screen">
+                <span class="monitor-label">Ekran 2 (Yan Monitör)</span>
+                <div class="mini-placed-widget">
+                  <div style="font-weight:700; color:var(--gold); margin-bottom:4px;">FinanceTracker</div>
+                  <div class="mini-placed-row"><span>USD</span><span>51,28</span></div>
+                  <div class="mini-placed-row"><span>GA</span><span>6.243</span></div>
+                  <div class="mini-placed-row"><span>XAG</span><span>79,44</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="size-badges">
+              <span class="kbd-badge">Min. Boyut: <strong>220 × 120</strong></span>
+              <span class="kbd-badge">Gizle / Göster: <strong>Ctrl + Alt + K</strong></span>
+              <span class="kbd-badge">Dikey Taşma: <strong>Fare Tekerleği (Scroll)</strong></span>
+            </div>
+          </div>
+
+          <div>
+            <ul class="feature-list" style="margin-top:0;">
+              <li><span class="check-dot">✓</span><span><strong>Çoklu Monitör Farkındalığı:</strong> Sürükleyerek herhangi bir ekrana bırakın veya sağ tık menüsünden tek tıkla hedef ekrana taşıyın. Yan ekran çıkarılırsa otomatik ana ekrana döner.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Kompakt Boyut &amp; Akıllı Kaydırma:</strong> Köşeden sürükleyip küçücük bir köşe kutusuna dönüştürebilirsiniz; yazılar otomatik ölçeklenir, sığmayan satırlar fare tekerleğiyle kaydırılır. Az kur seçtiğinizde altta boşluk kalmaz.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Masaüstüne Sabitleme &amp; Win+D Koruması:</strong> Raptiyeye bastığınızda uygulama diğer pencerelerin üzerine çıkmaz — daima en altta masaüstünüzde kalır, yanlışlıkla sürüklenmez ve <strong>Win+D</strong> yapsanız bile kaybolmaz. Raptiyesiz modda Win+D sonrası temizce sistem tepsisine çekilir.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="info-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+            </div>
+            <h3>Bilgisayarla Otomatik Başlar</h3>
+            <p>Ayarlar'dan tek tıkla Windows başlangıcına ekleyin. Yönetici izni istemeden her açılışta sessizce yerini alır.</p>
+          </div>
+          <div class="info-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Görev Çubuğunda Kalabalık Yok</h3>
+            <p>Görev çubuğunda veya Alt+Tab listesinde gereksiz yer kaplamaz; sistem tepsisinden ve kısayoldan anında yönetilir.</p>
+          </div>
+          <div class="info-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Hafif ve Sessiz Çalışma</h3>
+            <p>Oyun oynarken veya yoğun çalışırken işlemcinizi meşgul etmez; gizli modda neredeyse sıfır kaynak tüketir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Security & Seamless Updates -->
+    <section class="section" id="guncelleme">
+      <div class="container featurette">
+        <div>
+          <span class="section-tag">Güvenlik &amp; Zahmetsiz Güncelleme</span>
+          <h2>Her zaman güncel, her zaman güvende.</h2>
+          <p style="color: var(--text-secondary); margin-top: 10px;">
+            Yeni bir sürüm çıktığında web sitelerinde arama yapmanıza gerek kalmaz. FinanceTracker yeni
+            sürümleri arka planda kontrol eder, doğrulamadan geçirir ve yalnızca sizin onayınızla güncellenir.
+          </p>
+          <ul class="feature-list">
+            <li><span class="check-dot">✓</span><span><strong>Onayınız Olmadan Kurulum Yapmaz:</strong> Otomatik kontrol ve isteğe bağlı indirme açık olsa bile kurulum her zaman sizin onayınızla başlar.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Doğrulanmış İndirme Güvenliği:</strong> İndirilen her güncelleme dosyası bütünlük kontrolünden (SHA-256) geçirilir; bozuk veya değiştirilmiş dosyalar kesinlikle kurulmaz.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Ayarlarınız Asla Silinmez:</strong> Renk paletiniz, konumunuz ve kur listeniz her güncellemede eksiksiz korunur.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Tam Gizlilik:</strong> Kişisel veri toplamaz, reklam göstermez, yalnızca şifreli bağlantılarla güncel piyasa verisini çeker.</span></li>
+          </ul>
+        </div>
+
+        <div class="featurette-visual">
+          <div class="update-mockup">
+            <div class="upd-head">
+              <img src="assets/logo.png" alt="FinanceTracker" />
+              <div>
+                <div style="font-weight:700; font-size:0.95rem;">FinanceTracker — Yeni Sürüm Hazır</div>
+                <div style="font-size:0.77rem; color:var(--muted);">Yayın: 12.12.2026 · Doğrulanmış Güncelleme</div>
+              </div>
+            </div>
+            <div class="upd-ver-bar">
+              <span style="color:var(--muted);">Mevcut: v1.0.0</span>
+              <span style="color:var(--muted);">→</span>
+              <span style="color:var(--gold); font-weight:700;">Yeni: v1.1.0</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.55;">
+              <div style="color:var(--gold); font-weight:700; margin-bottom:4px;">Yenilikler</div>
+              • Daha hızlı canlı piyasa yenileme<br />
+              • Yeni minimal renk paletleri ve kompakt görünüm iyileştirmeleri
+            </div>
+            <div class="upd-progress-track">
+              <div class="upd-progress-fill"></div>
+            </div>
+            <div class="upd-foot">
+              <span>✓ Bütünlük doğrulaması başarılı</span>
+              <span style="color:var(--text); font-weight:700;">%100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 3-Step Quick Start -->
+    <section class="section" id="kurulum">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">30 Saniyede Hazır</span>
+          <h2>Kurun, yerleştirin ve unutun.</h2>
+          <p>Karmaşık yapılandırma veya hesap açma yok. İndirdiğiniz anda çalışmaya hazır.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">1</span>
+            <h3>İndirin ve Kurun</h3>
+            <p>GitHub Releases sayfasından tek kurulum dosyasını indirin ve saniyeler içinde Windows'unuza kurun.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">2</span>
+            <h3>Kurlarınızı ve Temanızı Seçin</h3>
+            <p>Ayarlar penceresinden takip etmek istediğiniz döviz ve altınları işaretleyin, masaüstünüze uyan paleti belirleyin.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">3</span>
+            <h3>İstediğiniz Köşeye Sabitleyin</h3>
+            <p>Pencereyi dilediğiniz ekrana sürükleyip boyutlandırın, raptiye ile kilitleyin ve piyasa her an gözünüzün önünde olsun.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section class="section" id="indir">
+      <div class="container">
+        <div class="cta-box">
+          <img src="assets/logo.png" alt="FinanceTracker Logo" />
+          <h2>Masaüstünüz için sade finans deneyimine geçin.</h2>
+          <p>
+            Tamamen ücretsiz, reklamsız, açık kaynak ve Windows 10/11 uyumlu. En güncel kurulum
+            paketini doğrudan GitHub üzerinden indirin.
+          </p>
+          <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+            <a href="https://github.com/KULLANICI_ADI/FinanceTracker/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              En Son Sürümü İndir (Windows)
+            </a>
+            <a href="https://github.com/KULLANICI_ADI/FinanceTracker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              GitHub Sayfasını Görüntüle
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:9px;">
+        <img src="assets/logo.png" alt="" style="width:20px; height:20px; border-radius:4px;" />
+        <span><strong>FinanceTracker</strong> · Masaüstü Finans Takip Aracı</span>
+      </div>
+      <span>Ücretsiz &amp; Açık Kaynak (MIT) · Windows 10 / 11</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
